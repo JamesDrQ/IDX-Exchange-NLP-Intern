@@ -1,0 +1,24 @@
+{
+  "files": {
+    "data/models/week5_faiss.index": "e03c080a7831cc552f0713f51121d5d0eb067778ab496b3a79fb314ec6239528",
+    "data/models/week5_embeddings.npy": "65f28eec48a156cdc0431d64f408224351fb2930076fb98e15c7eeda659af358",
+    "data/models/week7_intent_classifier_hybrid.joblib": "d13e1556e0c2548bbfd38f7b4123ff8550d8fa61e6ceaf347f6209102231b648",
+    "data/processed/week5_listings.csv": "feafdc34d51047f0050ad1ce9bc0d8c37889e3e4f2a6359d240d8b086e36afb3",
+    "data/processed/taxonomy.json": "92c3e3146aa2418c7087d7451145e260a5fbd8e8744b31f33d17ff9327e54cfc",
+    "data/processed/valid_cities.txt": "9a7f7fcddf87c1d0b49107c0650bf3d5e04bd8851158e9f4cb49ba7fe418c84b"
+  },
+  "punkt_sha256": "5cad3758596392364e3be9803dbd7ebeda384b68937b488a01365f5551bb942c",
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "minilm_files": {
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+    "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  }
+}

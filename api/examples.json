@@ -1,0 +1,439 @@
+{
+  "/parse-query": {
+    "request": {
+      "query": "Find 3-bedroom homes in Irvine under $800k"
+    },
+    "response": {
+      "query": "Find 3-bedroom homes in Irvine under $800k",
+      "normalized_query": "Find 3 bedroom homes in Irvine under $800k",
+      "filters": {
+        "city": "Irvine",
+        "price_min": null,
+        "price_max": 800000,
+        "bedrooms_min": 3,
+        "bedrooms_max": 3,
+        "bathrooms_min": null,
+        "bathrooms_max": null,
+        "pool": null
+      },
+      "validation_errors": [],
+      "answerability": {
+        "stage": "pre_query",
+        "answerable": true,
+        "status": "answerable",
+        "reason_code": "QUERY_SUPPORTED",
+        "explanation": "The requested listing search is supported.",
+        "filters": {
+          "city": "Irvine",
+          "price_min": null,
+          "price_max": 800000,
+          "bedrooms_min": 3,
+          "bedrooms_max": 3,
+          "bathrooms_min": null,
+          "bathrooms_max": null,
+          "pool": null
+        },
+        "normalized_query": "Find 3 bedroom homes in Irvine under $800k",
+        "required_fields": [
+          "L_City",
+          "L_Keyword2",
+          "L_ListingID",
+          "L_SystemPrice"
+        ],
+        "unparsed_fragments": [],
+        "strict_price_bounds": [
+          "price_max"
+        ]
+      }
+    }
+  },
+  "/extract-entities": {
+    "request": {
+      "text": "🏡 3 bedrooms and a private pool."
+    },
+    "response": {
+      "spans": [
+        {
+          "start": 2,
+          "end": 12,
+          "label": "BEDROOM",
+          "text": "3 bedrooms"
+        },
+        {
+          "start": 19,
+          "end": 31,
+          "label": "AMENITY",
+          "text": "private pool"
+        }
+      ],
+      "values": {
+        "bedrooms": 3,
+        "bathrooms": null,
+        "price": null,
+        "sqft": null,
+        "amenities": [
+          "private pool"
+        ]
+      }
+    }
+  },
+  "/extract-signals": {
+    "request": {
+      "listing": {
+        "L_Remarks": "A 3 bedroom home with a private pool."
+      }
+    },
+    "response": {
+      "listing_id": null,
+      "entities": {
+        "bedrooms": 3,
+        "bathrooms": null,
+        "sqft": null,
+        "price": null,
+        "city": null
+      },
+      "amenities": [
+        "private pool"
+      ],
+      "flags": {
+        "private_pool": true,
+        "community_pool": null,
+        "pool": true,
+        "fireplace": null,
+        "garage": null,
+        "view": null
+      },
+      "keywords": {
+        "condition": [],
+        "financial": [],
+        "location": [],
+        "property_type": [],
+        "view": []
+      },
+      "property_condition": null
+    }
+  },
+  "/classify-intent": {
+    "request": {
+      "query": "I want to schedule a tour this weekend"
+    },
+    "response": {
+      "intent": "high_intent_inquiry",
+      "confidence": 0.7889364236604771,
+      "low_confidence": false,
+      "probabilities": {
+        "browsing": 0.09090102353202492,
+        "researching": 0.12016255280749799,
+        "high_intent_inquiry": 0.7889364236604771
+      },
+      "query": "I want to schedule a tour this weekend"
+    }
+  },
+  "/summarize": {
+    "request": {
+      "remarks": "A 3 bedroom home has 2 bathrooms. Enjoy a covered patio."
+    },
+    "response": {
+      "summary": "This home with 3 bedrooms and 2 bathrooms is described in the listing. Features include covered patio.",
+      "summary_available": true,
+      "method": "hybrid",
+      "num_sentences": 2,
+      "supported_evidence": {
+        "fields": {
+          "bedrooms": {
+            "value": 3,
+            "source": "remarks",
+            "evidence": "A 3 bedroom home has 2 bathrooms."
+          },
+          "bathrooms": {
+            "value": 2,
+            "source": "remarks",
+            "evidence": "A 3 bedroom home has 2 bathrooms."
+          }
+        },
+        "features": [
+          {
+            "key": "patio",
+            "value": "covered patio",
+            "source": "remarks",
+            "evidence": "Enjoy a covered patio."
+          }
+        ],
+        "human_verified": false,
+        "status": "automatically_source_supported_not_human_verified",
+        "conflicting_features": [],
+        "conflicting_fields": []
+      },
+      "hybrid_evidence": {
+        "fields": {
+          "bedrooms": {
+            "value": 3,
+            "source": "remarks",
+            "evidence": "A 3 bedroom home has 2 bathrooms."
+          },
+          "bathrooms": {
+            "value": 2,
+            "source": "remarks",
+            "evidence": "A 3 bedroom home has 2 bathrooms."
+          }
+        },
+        "features": [
+          {
+            "key": "patio",
+            "value": "covered patio",
+            "source": "remarks",
+            "evidence": "Enjoy a covered patio.",
+            "priority": 7
+          }
+        ],
+        "human_verified": false,
+        "status": "automatically_source_supported_not_human_verified",
+        "conditions": []
+      }
+    }
+  },
+  "/check-compliance": {
+    "request": {
+      "text": "🏡 No children. Sunny patio."
+    },
+    "response": {
+      "status": "blocked",
+      "can_publish": false,
+      "requires_review": false,
+      "highest_severity": "error",
+      "findings": [
+        {
+          "category": "familial_status",
+          "rule_id": "familial_status.restriction",
+          "matched_text": "No children",
+          "start": 2,
+          "end": 13,
+          "severity": "error",
+          "explanation": "Apparent resident preference or exclusion related to familial status.",
+          "recommended_action": "Remove the resident restriction and describe the property; obtain compliance review if disputed."
+        }
+      ],
+      "rule_version": "1.2"
+    }
+  },
+  "/search/structured": {
+    "request": {
+      "query": "Find 3-bedroom homes in San Diego under $800k"
+    },
+    "response": {
+      "query": "Find 3-bedroom homes in San Diego under $800k",
+      "normalized_query": "Find 3 bedroom homes in San Diego under $800k",
+      "filters": {
+        "city": "San Diego",
+        "price_min": null,
+        "price_max": 800000,
+        "bedrooms_min": 3,
+        "bedrooms_max": 3,
+        "bathrooms_min": null,
+        "bathrooms_max": null,
+        "pool": null
+      },
+      "intent": {
+        "intent": "browsing",
+        "confidence": 0.6218215884236875,
+        "low_confidence": false,
+        "probabilities": {
+          "browsing": 0.6218215884236875,
+          "researching": 0.26669752470908,
+          "high_intent_inquiry": 0.11148088686723248
+        }
+      },
+      "pre_query": {
+        "stage": "pre_query",
+        "answerable": true,
+        "status": "answerable",
+        "reason_code": "QUERY_SUPPORTED",
+        "explanation": "The requested listing search is supported.",
+        "filters": {
+          "city": "San Diego",
+          "price_min": null,
+          "price_max": 800000,
+          "bedrooms_min": 3,
+          "bedrooms_max": 3,
+          "bathrooms_min": null,
+          "bathrooms_max": null,
+          "pool": null
+        },
+        "normalized_query": "Find 3 bedroom homes in San Diego under $800k",
+        "required_fields": [
+          "L_City",
+          "L_Keyword2",
+          "L_ListingID",
+          "L_SystemPrice"
+        ],
+        "unparsed_fragments": [],
+        "strict_price_bounds": [
+          "price_max"
+        ]
+      },
+      "post_query": {
+        "stage": "post_query",
+        "answerable": true,
+        "status": "answerable",
+        "reason_code": "RESULTS_SUPPORTED",
+        "explanation": "Matching listings contain the information required for this search.",
+        "result_count": 1
+      },
+      "execution_attempted": true,
+      "results": [
+        {
+          "listing_id": "synthetic-1",
+          "summary": "This home with 3 bedrooms and 2.5 bathrooms in San Diego is listed at $750,000. Features include covered patio and private pool.",
+          "summary_available": true,
+          "requested_fields": {
+            "L_City": "San Diego",
+            "L_Keyword2": 3,
+            "L_ListingID": "synthetic-1",
+            "L_SystemPrice": 750000
+          },
+          "supported_evidence": {
+            "fields": {
+              "bedrooms": {
+                "value": 3,
+                "source": "L_Keyword2",
+                "evidence": "L_Keyword2=3"
+              },
+              "bathrooms": {
+                "value": 2.5,
+                "source": "LM_Dec_3",
+                "evidence": "LM_Dec_3=2.5"
+              },
+              "price": {
+                "value": 750000,
+                "source": "L_SystemPrice",
+                "evidence": "L_SystemPrice=750000"
+              },
+              "city": {
+                "value": "San Diego",
+                "source": "L_City",
+                "evidence": "L_City=San Diego"
+              }
+            },
+            "features": [
+              {
+                "key": "patio",
+                "value": "covered patio",
+                "source": "remarks",
+                "evidence": "Enjoy a covered patio."
+              },
+              {
+                "key": "private_pool",
+                "value": "private pool",
+                "source": "PoolPrivateYN",
+                "evidence": "PoolPrivateYN=1"
+              }
+            ],
+            "human_verified": false,
+            "status": "automatically_source_supported_not_human_verified",
+            "conflicting_features": [],
+            "conflicting_fields": []
+          }
+        }
+      ],
+      "summary_method": "hybrid",
+      "result_limit": 20,
+      "has_more": false,
+      "answerable": true,
+      "status": "answerable",
+      "reason_code": "RESULTS_SUPPORTED",
+      "explanation": "Found 1 supported listing(s) in this result page."
+    }
+  },
+  "/search": {
+    "request": {
+      "query": "home with a pool",
+      "top_k": 1,
+      "method": "semantic"
+    },
+    "response": {
+      "query": "home with a pool",
+      "method": "semantic",
+      "score_type": "cosine_similarity",
+      "corpus_version": "feafdc34d51047f0050ad1ce9bc0d8c37889e3e4f2a6359d240d8b086e36afb3",
+      "model_version": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "corpus_size": 1000,
+      "structured_filters_enforced": false,
+      "results": [
+        {
+          "listing_id": "synthetic-1",
+          "remarks": "A home with a private pool.",
+          "similarity": 0.7
+        }
+      ]
+    }
+  },
+  "/health": {
+    "response": {
+      "status": "ok",
+      "version": "0.2.0"
+    }
+  },
+  "/ready": {
+    "response": {
+      "status": "ready",
+      "capabilities": {
+        "entities": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "signals": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "intent": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "parser": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "answerability": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "summarizer": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "compliance": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "semantic": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "bm25": {
+          "ready": true,
+          "required": true,
+          "reason_code": "AVAILABLE"
+        },
+        "structured": {
+          "ready": true,
+          "required": false,
+          "reason_code": "AVAILABLE"
+        }
+      },
+      "database": {
+        "ready": true,
+        "required": false,
+        "reason_code": "INJECTED_PROBE_PASSED",
+        "mode": "injected"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: idx-nlp-api
+services:
+  api:
+    image: idx-nlp-api:week10
+    platform: linux/arm64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2.0
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      API_ENABLE_DATABASE: "false"
+      API_REQUIRE_DATABASE: "false"
+      API_INFERENCE_CONCURRENCY: "4"
+    tmpfs:
+      - /tmp:size=67108864,mode=1777
+    volumes:
+      - type: bind
+        source: ${IDX_API_ASSETS:?Set IDX_API_ASSETS to the prepared runtime assets directory}
+        target: /assets
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [api]
+networks:
+  api:
+    # Docker Desktop does not publish ports on an internal-only network.
+    # Models remain cache-only; expose the API on host loopback only.
+    driver: bridge
