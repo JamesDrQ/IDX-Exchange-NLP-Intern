@@ -1,0 +1,471 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.11.16",
+  "smoke": {
+    "cases": [
+      {
+        "endpoint": "/health",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/ready",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/search",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/search",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/parse-query",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/extract-entities",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/extract-signals",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/classify-intent",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/summarize",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/check-compliance",
+        "status": 200,
+        "parity": true
+      },
+      {
+        "endpoint": "/search/structured",
+        "status": 503,
+        "parity": true
+      },
+      {
+        "endpoint": "/search/structured",
+        "status": 200,
+        "parity": true
+      }
+    ],
+    "openapi_routes": 10,
+    "swagger": "passed",
+    "body_limit_including_chunked": "passed",
+    "validation_privacy": "passed",
+    "live_database": "unverified; disabled; fixture tests required"
+  },
+  "methodology": "One client IP, synchronized HTTP threads, 1.05s pacing included in throughput; synthetic inputs; no production guarantee.",
+  "load": {
+    "cached": {
+      "requests": 30,
+      "elapsed_seconds": 3.208,
+      "attempts_per_second": 9.351,
+      "successful_responses_per_second": 9.351,
+      "status_counts": {
+        "200": 30
+      },
+      "cache_counts": {
+        "HIT": 30
+      },
+      "error_counts": {},
+      "median_ms": 10.03,
+      "p95_ms": 14.195,
+      "max_ms": 15.146
+    },
+    "uncached_inference": {
+      "requests": 30,
+      "elapsed_seconds": 3.552,
+      "attempts_per_second": 8.446,
+      "successful_responses_per_second": 4.505,
+      "status_counts": {
+        "503": 14,
+        "200": 16
+      },
+      "cache_counts": {
+        "BYPASS": 14,
+        "MISS": 16
+      },
+      "error_counts": {
+        "INFERENCE_BUSY": 14
+      },
+      "median_ms": 79.055,
+      "p95_ms": 145.874,
+      "max_ms": 163.587
+    },
+    "rate_burst": {
+      "requests": 30,
+      "elapsed_seconds": 1.08,
+      "attempts_per_second": 27.786,
+      "successful_responses_per_second": 9.262,
+      "status_counts": {
+        "200": 10,
+        "429": 20
+      },
+      "cache_counts": {
+        "HIT": 10,
+        "BYPASS": 20
+      },
+      "error_counts": {
+        "RATE_LIMITED": 20
+      },
+      "median_ms": 14.44,
+      "p95_ms": 18.926,
+      "max_ms": 19.523
+    }
+  },
+  "verified_on": "2026-12-06",
+  "api_tests": {
+    "passed": 170,
+    "original_phase45_tests": 154,
+    "deployment_tests": 16
+  },
+  "regression_tests": {
+    "passed": 629,
+    "deselected": 4
+  },
+  "docker": {
+    "daemon_available": true,
+    "engine": "29.5.3",
+    "desktop": "4.79.0",
+    "image_built": true,
+    "container_runtime_verified": true,
+    "container_parity_verified": true,
+    "blocker": null,
+    "runtime": {
+      "locked_packages_installed": 58,
+      "uid": 10001,
+      "python": "3.11.16",
+      "native_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "image_id": "sha256:3d71bc13c23bfc5b3eedd7db1bdb69208def0ddb2d2bc1062e8c9bbeb58a4013",
+      "image_size_bytes": 429445748,
+      "health": "healthy",
+      "read_only_rootfs": true,
+      "asset_mount_read_only": true,
+      "published_ports": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8000"
+        }
+      ],
+      "worker_count": 1
+    },
+    "startup": {
+      "exit_code": 0,
+      "seconds_to_compose_healthy": 10.754
+    },
+    "offline_without_network": {
+      "uid": 10001,
+      "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+      "python": "3.11.16",
+      "integrity": {
+        "assets_verified": 17,
+        "sources_verified": 18
+      },
+      "ready": "ready",
+      "loaded_capabilities": [
+        "answerability",
+        "bm25",
+        "compliance",
+        "entities",
+        "intent",
+        "parser",
+        "semantic",
+        "signals",
+        "structured",
+        "summarizer"
+      ],
+      "offline_environment": true,
+      "network": "none"
+    },
+    "image_audit": {
+      "image_layers": 10,
+      "regular_files_scanned": 46420,
+      "uncompressed_bytes_scanned": 1502432317,
+      "application_files_verified": 37,
+      "issues": [],
+      "known_historical_credential_absent": true,
+      "scope": "Every exported image layer and image configuration; exact application hashes, prohibited paths, known historical credential bytes. Not an exhaustive vulnerability audit.",
+      "application_private_excerpt_check": {
+        "files": 37,
+        "corpus_rows": 1000,
+        "matches": []
+      }
+    },
+    "shutdown": {
+      "exit_code": 143,
+      "oom_killed": false,
+      "seconds_to_stop": 0.521,
+      "application_shutdown_complete": true,
+      "process_finished": true,
+      "safe_container_request_records": 115
+    },
+    "verification_container_removed": true,
+    "verification_network_removed": true,
+    "resource_snapshot": {
+      "memory_mib": 517.9,
+      "limit_gib": 2,
+      "cpu_percent": 39.88,
+      "pids": 5,
+      "note": "Single post-test snapshot, not peak usage or production sizing."
+    },
+    "temporary_exports_and_asset_copy_removed": true
+  },
+  "linux_dependencies": {
+    "target": "linux/arm64",
+    "python": "3.11.16",
+    "packages": 58,
+    "wheel_hashes_verified": true,
+    "target_marker_closure_verified": true,
+    "native_execution_verified": true,
+    "torch": "2.14.1+cpu",
+    "installed_packages_match_lock": true,
+    "container_pip_check": "passed"
+  },
+  "runtime_assets": {
+    "verified_files": 17,
+    "verified_frozen_sources": 18,
+    "bundle_bytes": 95168810,
+    "staged_local_parity": "passed; macOS, not Linux/container",
+    "container_parity": "passed; all 12 HTTP cases, numeric tolerance 1e-6"
+  },
+  "privacy": {
+    "container_request_records": 115,
+    "local_baseline_request_records": 12,
+    "sentinel_absent": true,
+    "allowlisted_fields_and_unique_ids": true
+  },
+  "local_rss_after_load_kib": {
+    "local": 508688,
+    "staged": 599248
+  },
+  "database": {
+    "live_verified": false,
+    "credentials_in_process_environment": false,
+    "historical_rotation_evidence_available": false
+  },
+  "integrity": {
+    "week8_freeze": "passed",
+    "week9_v12_freeze": "passed",
+    "week9_fresh_manifest": "passed",
+    "runtime_artifact_hashes": 6,
+    "punkt_and_minilm": "passed",
+    "targeted_baseline_files": 213,
+    "unchanged_baseline_files": 207,
+    "modified_baseline_files": [
+      "api/services.py",
+      "compose.api.yaml",
+      "docs/week10_api.md",
+      "docs/week10_final_report.md",
+      "docs/week10_verification.json",
+      "tests/api/test_deployment.py"
+    ],
+    "existing_week8_untracked_documents_unchanged": 8,
+    "local_api_package_versions_unchanged": true
+  },
+  "submission_audit": {
+    "allowlisted_files": 45,
+    "problems": [],
+    "historical_exposure_reachable_blobs": 3,
+    "historical_exposure_unresolved": true,
+    "current_tracked_exact_secret_matches": [],
+    "rotation_evidence_available": false,
+    "scope": "Bounded local history/value/signature/private-excerpt scan; not comprehensive assurance."
+  },
+  "temporary_servers_shutdown": "Verification container and network removed; local baseline stopped. Container reported graceful application shutdown and process completion, exit 143 after SIGTERM; no OOM.",
+  "git": {
+    "branch": "feature/week7-query-intent",
+    "head_unchanged": true,
+    "staged_changes": false,
+    "week10_files_untracked": true
+  },
+  "prior_local_acceptance": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.16",
+    "smoke": {
+      "cases": [
+        {
+          "endpoint": "/health",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/ready",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/search",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/search",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/parse-query",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/extract-entities",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/extract-signals",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/classify-intent",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/summarize",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/check-compliance",
+          "status": 200,
+          "parity": true
+        },
+        {
+          "endpoint": "/search/structured",
+          "status": 503,
+          "parity": true
+        },
+        {
+          "endpoint": "/search/structured",
+          "status": 200,
+          "parity": true
+        }
+      ],
+      "openapi_routes": 10,
+      "swagger": "passed",
+      "body_limit_including_chunked": "passed",
+      "validation_privacy": "passed",
+      "live_database": "unverified; disabled; fixture tests required"
+    },
+    "methodology": "One client IP, synchronized HTTP threads, 1.05s pacing included in throughput; synthetic inputs; no production guarantee.",
+    "load": {
+      "cached": {
+        "requests": 30,
+        "elapsed_seconds": 3.193,
+        "attempts_per_second": 9.394,
+        "successful_responses_per_second": 9.394,
+        "status_counts": {
+          "200": 30
+        },
+        "cache_counts": {
+          "HIT": 30
+        },
+        "error_counts": {},
+        "median_ms": 6.278,
+        "p95_ms": 8.012,
+        "max_ms": 8.122
+      },
+      "uncached_inference": {
+        "requests": 30,
+        "elapsed_seconds": 3.457,
+        "attempts_per_second": 8.678,
+        "successful_responses_per_second": 4.05,
+        "status_counts": {
+          "503": 16,
+          "200": 14
+        },
+        "cache_counts": {
+          "BYPASS": 16,
+          "MISS": 14
+        },
+        "error_counts": {
+          "INFERENCE_BUSY": 16
+        },
+        "median_ms": 35.953,
+        "p95_ms": 108.008,
+        "max_ms": 108.175
+      },
+      "rate_burst": {
+        "requests": 30,
+        "elapsed_seconds": 1.075,
+        "attempts_per_second": 27.896,
+        "successful_responses_per_second": 9.299,
+        "status_counts": {
+          "429": 20,
+          "200": 10
+        },
+        "cache_counts": {
+          "BYPASS": 20,
+          "HIT": 10
+        },
+        "error_counts": {
+          "RATE_LIMITED": 20
+        },
+        "median_ms": 10.65,
+        "p95_ms": 13.669,
+        "max_ms": 13.923
+      }
+    },
+    "privacy": {
+      "local_request_records": 110,
+      "staged_request_records": 12,
+      "sentinel_absent": true
+    },
+    "local_rss_after_load_kib": {
+      "local": 508688,
+      "staged": 599248
+    },
+    "integrity": {
+      "week8_freeze": "passed",
+      "week9_v12_freeze": "passed",
+      "week9_fresh_manifest": "passed",
+      "runtime_artifact_hashes": 6,
+      "punkt_and_minilm": "passed",
+      "pre_phase_files": 195,
+      "unchanged_pre_phase_files": 194,
+      "modified_pre_phase_files": [
+        "docs/week10_api.md"
+      ],
+      "existing_week8_untracked_documents_unchanged": 8,
+      "local_api_package_versions_unchanged": true
+    }
+  },
+  "test_topology": "macOS HTTP client and local baseline; Docker Linux ARM64 API under test",
+  "necessary_fixes": [
+    {
+      "file": "api/services.py",
+      "change": "Verify the exact PY3 Punkt file consumed by the frozen NLTK loader; the unversioned file is absent from the minimal mount."
+    },
+    {
+      "file": "compose.api.yaml",
+      "change": "Use a bridge network because Docker Desktop did not publish the localhost port on an internal-only network. Keep loopback binding and cache-only models; verify initialization with --network none separately."
+    },
+    {
+      "file": "tests/api/test_deployment.py",
+      "change": "Add regression coverage for a bundle without unversioned Punkt; retain loopback/network configuration checks."
+    }
+  ]
+}
