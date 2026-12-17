@@ -1,0 +1,4 @@
+# Add to the verified API environment; preserve its existing package versions.
+-c requirements-api-lock.txt
+streamlit==1.55.0
+httpx==0.28.1

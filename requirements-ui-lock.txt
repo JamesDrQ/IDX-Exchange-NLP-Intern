@@ -1,0 +1,23 @@
+# Verified macOS arm64 UI additions; use with the existing API environment.
+-r requirements-ui.txt
+altair==6.4.0
+attrs==26.1.0
+blinker==1.9.0
+cachetools==7.3.6
+charset-normalizer==3.5.3
+gitdb==4.0.12
+GitPython==3.2.1
+jsonschema-specifications==2025.9.1
+jsonschema==4.26.0
+pillow==12.3.0
+pyarrow==24.0.0
+pydeck==0.9.4
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+smmap==5.0.3
+streamlit==1.55.0
+tenacity==9.2.1
+toml==0.10.2
+tornado==6.6.2
+urllib3==2.8.1

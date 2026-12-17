@@ -2,6 +2,52 @@
 
 NLP pipeline built for the 2026 Fall NLP Intern program at IDX Exchange.
 
+## Week 11: Streamlit product interface
+
+The local product UI consumes the existing Week 10 FastAPI service. It provides
+natural-language query interpretation, side-by-side semantic/BM25 search,
+listing summaries and evidence, entity/signal extraction, language screening,
+and session metrics with optional usefulness feedback.
+
+Use the existing Python 3.11 API environment:
+
+```sh
+.venv/idx-nlp-api/bin/python -m pip install -r requirements-ui-lock.txt
+.venv/idx-nlp-api/bin/python -m pip check
+```
+
+For structured search, use the existing local MySQL container on port 3306 and
+supply the database settings through the runtime environment, as described in
+the [Week 11 guide](docs/week11_streamlit.md#start-locally). Start the API in one
+terminal (restart it if its database flags differ):
+
+```sh
+API_ENABLE_DATABASE=true API_REQUIRE_DATABASE=true \
+  .venv/idx-nlp-api/bin/python -m uvicorn api.main:create_app \
+  --factory --host 127.0.0.1 --port 8000 --workers 1 \
+  --no-access-log --no-proxy-headers
+```
+
+For database-free text search, set both database flags to `false` instead.
+
+Start the UI from the repository root in another terminal:
+
+```sh
+.venv/idx-nlp-api/bin/python -m streamlit run streamlit_app.py
+```
+
+Open <http://127.0.0.1:8501>. The existing Swagger UI remains at
+<http://127.0.0.1:8000/docs>. The UI uses the API's already cached model artifacts;
+it does not load models or read raw datasets itself.
+
+Text search ranks **1,000 frozen listing remarks**. It does **not** enforce price,
+bedroom, bathroom, or city filters. Structured filtering uses the separate MySQL
+search path, manually verified on December 16, 2026. It does not combine those
+filters with semantic or BM25 ranking. If MySQL is unavailable, the UI reports
+that limitation without substituting text results.
+See the [Week 11 integration and demo guide](docs/week11_streamlit.md) for the
+endpoint audit, tests, metrics definitions, and a four-minute demo walkthrough.
+
 ## Week 3: entity extraction
 
 Week 3 implements a frozen, rules-based `EntityExtractor` for five entity
