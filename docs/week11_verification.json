@@ -1,0 +1,451 @@
+{
+  "date": "2026-12-16",
+  "scope": "Week 11 local Streamlit product interface and integration",
+  "branch": "feature/week7-query-intent",
+  "base_commit": "df4425ddabe3d1915a2e12cb087c62b4275da01c",
+  "historical_verification_context": "The original api_audit, tests, browser, integrity, and runtime records below are preserved from the database-disabled verification. Manual database-enabled verification is recorded separately; no tests were rerun for this documentation update.",
+  "environment": {
+    "reused": ".venv/idx-nlp-api",
+    "streamlit": "1.55.0",
+    "ui_server": "Tornado",
+    "existing_package_versions_unchanged": true,
+    "new_packages": [
+      "altair==6.4.0",
+      "attrs==26.1.0",
+      "blinker==1.9.0",
+      "cachetools==7.3.6",
+      "charset-normalizer==3.5.3",
+      "gitdb==4.0.12",
+      "GitPython==3.2.1",
+      "jsonschema-specifications==2025.9.1",
+      "jsonschema==4.26.0",
+      "pillow==12.3.0",
+      "pyarrow==24.0.0",
+      "pydeck==0.9.4",
+      "referencing==0.37.0",
+      "requests==2.34.2",
+      "rpds-py==2026.9.1",
+      "smmap==5.0.3",
+      "streamlit==1.55.0",
+      "tenacity==9.2.1",
+      "toml==0.10.2",
+      "tornado==6.6.2",
+      "urllib3==2.8.1"
+    ],
+    "pip_check": "passed",
+    "model_downloads": false
+  },
+  "api_audit": [
+    {
+      "endpoint": "/health",
+      "method": null,
+      "status": 200,
+      "cache": "BYPASS",
+      "keys": [
+        "status",
+        "version"
+      ]
+    },
+    {
+      "endpoint": "/ready",
+      "method": null,
+      "status": 200,
+      "cache": "BYPASS",
+      "keys": [
+        "status",
+        "capabilities",
+        "database"
+      ],
+      "readiness": {
+        "status": "ready",
+        "capabilities": {
+          "entities": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "signals": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "intent": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "parser": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "answerability": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "summarizer": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "compliance": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "semantic": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "bm25": {
+            "ready": true,
+            "required": true,
+            "reason_code": "AVAILABLE"
+          },
+          "structured": {
+            "ready": false,
+            "required": false,
+            "reason_code": "DEPENDENCY_UNAVAILABLE"
+          }
+        },
+        "database": {
+          "ready": false,
+          "required": false,
+          "reason_code": "DATABASE_DISABLED",
+          "mode": "disabled"
+        }
+      }
+    },
+    {
+      "endpoint": "/search",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "query",
+        "method",
+        "score_type",
+        "corpus_version",
+        "model_version",
+        "corpus_size",
+        "structured_filters_enforced",
+        "results"
+      ],
+      "corpus_size": 1000,
+      "structured_filters_enforced": false,
+      "result_count": 3,
+      "hit_fields": [
+        "listing_id",
+        "remarks",
+        "similarity"
+      ]
+    },
+    {
+      "endpoint": "/search",
+      "method": "bm25",
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "query",
+        "method",
+        "score_type",
+        "corpus_version",
+        "model_version",
+        "corpus_size",
+        "structured_filters_enforced",
+        "results"
+      ],
+      "corpus_size": 1000,
+      "structured_filters_enforced": false,
+      "result_count": 3,
+      "hit_fields": [
+        "listing_id",
+        "remarks",
+        "score"
+      ]
+    },
+    {
+      "endpoint": "/parse-query",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "query",
+        "normalized_query",
+        "filters",
+        "validation_errors",
+        "answerability"
+      ]
+    },
+    {
+      "endpoint": "/extract-entities",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "spans",
+        "values",
+        "offset_unit",
+        "end_exclusive"
+      ]
+    },
+    {
+      "endpoint": "/extract-signals",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "listing_id",
+        "entities",
+        "amenities",
+        "flags",
+        "keywords",
+        "property_condition"
+      ]
+    },
+    {
+      "endpoint": "/classify-intent",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "intent",
+        "confidence",
+        "low_confidence",
+        "probabilities",
+        "query"
+      ]
+    },
+    {
+      "endpoint": "/summarize",
+      "method": "hybrid",
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "summary",
+        "summary_available",
+        "method",
+        "num_sentences",
+        "supported_evidence",
+        "hybrid_evidence"
+      ]
+    },
+    {
+      "endpoint": "/check-compliance",
+      "method": null,
+      "status": 200,
+      "cache": "MISS",
+      "keys": [
+        "status",
+        "can_publish",
+        "requires_review",
+        "highest_severity",
+        "findings",
+        "rule_version"
+      ]
+    },
+    {
+      "endpoint": "/search/structured",
+      "method": null,
+      "status": 503,
+      "cache": "BYPASS",
+      "keys": [
+        "error"
+      ],
+      "outcome": null,
+      "reason_code": "DATABASE_UNAVAILABLE"
+    },
+    {
+      "endpoint": "/search/structured",
+      "method": null,
+      "status": 200,
+      "cache": "BYPASS",
+      "keys": [
+        "query",
+        "normalized_query",
+        "filters",
+        "intent",
+        "pre_query",
+        "post_query",
+        "execution_attempted",
+        "results",
+        "summary_method",
+        "result_limit",
+        "has_more",
+        "answerable",
+        "status",
+        "reason_code",
+        "explanation"
+      ],
+      "outcome": "unsupported",
+      "reason_code": "PARTIALLY_UNDERSTOOD"
+    }
+  ],
+  "listing_data": {
+    "rows": 1000,
+    "unique_ids": 1000,
+    "columns": [
+      "L_ListingID",
+      "remarks"
+    ],
+    "all_fields_nonempty": true,
+    "maximum_remark_characters": 3788,
+    "structured_filters_in_text_search": false
+  },
+  "tests": {
+    "command": "IDX_UI_LIVE_TESTS=1 .venv/idx-nlp-api/bin/python -m pytest tests/ui tests/api -q",
+    "total_passed": 207,
+    "api_regressions_passed": 170,
+    "ui_tests_passed": 37,
+    "live_ui_tests_included": 2,
+    "duration_seconds": 11.55,
+    "warnings": [
+      "Existing OpenTelemetry deprecation warning"
+    ],
+    "synthetic_database_states": [
+      "success",
+      "has_more",
+      "no_results",
+      "unsupported",
+      "unavailable"
+    ],
+    "live_mysql": "not configured; not verified"
+  },
+  "browser": {
+    "result": "passed",
+    "server": "http://127.0.0.1:8501",
+    "observed_viewport": "933 x 824",
+    "flows": [
+      "semantic and BM25 comparison",
+      "selected listing summary and evidence controls",
+      "listing studio",
+      "blocked language screening",
+      "session usefulness feedback",
+      "metrics",
+      "clear session"
+    ],
+    "mobile_breakpoints": "not separately tested",
+    "server_log_errors": 0,
+    "http_routes": {
+      "/": {
+        "status": 200,
+        "bytes": 1522
+      },
+      "/_stcore/health": {
+        "status": 200,
+        "bytes": 2
+      },
+      "/favicon.png": {
+        "status": 200,
+        "bytes": 1019
+      }
+    }
+  },
+  "integrity": {
+    "week8_documents": {
+      "docs/week8_ai_ratings_report.md": {
+        "sha256": "77fdbfe7b08ce8e73a930166a7cc52554c399098c6db531d0e36c8bf4ddf1723",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_development_evaluation.md": {
+        "sha256": "68710b61e5c7a15c2725686dbf846b3b6c7cc08257398cd8c703d4b05f6f56a9",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_final_report.md": {
+        "sha256": "5b185b46b4908b459f137a1c15e893a2e31fcec71f96c294dfab4f79c52df289",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_hybrid_optimization.md": {
+        "sha256": "cf7f56ecffbe82e16c8af4bd7b95ba4631c5e69c7468067901f4ef4984566b2c",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_model_freeze.md": {
+        "sha256": "6e78ead1e09df8a1e9c1f4fc592ed8b606eacc5b5ddb96045fc9485c53f75f61",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_private_artifacts.txt": {
+        "sha256": "652cc2bf221eb0fdb574fb4899e09d0e9a83d298ef1e5fa9b4e204532244c386",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_submission_audit.md": {
+        "sha256": "037be710ed9e3ef4bc793956aaafb915a383d2162eca6b33ce7d60390f886376",
+        "unchanged": true,
+        "still_untracked": true
+      },
+      "docs/week8_summarization.md": {
+        "sha256": "416a45209b3b93cf706695f7fd0a44dfcfee403cf5ad3e06ff126c10c01954db",
+        "unchanged": true,
+        "still_untracked": true
+      }
+    },
+    "existing_tracked_changes": [
+      "README.md"
+    ],
+    "api_backend_and_swagger_unchanged": true,
+    "frozen_sources_and_models_unchanged": true,
+    "historical_outputs_regenerated": false,
+    "staged_files": 0,
+    "committed": false,
+    "pushed": false
+  },
+  "runtime": {
+    "ui_left_running": "http://127.0.0.1:8501",
+    "api_reused": "http://127.0.0.1:8000"
+  },
+  "manual_database_enabled_verification": {
+    "date": "2026-12-16",
+    "source": "User-reported successful manual local verification",
+    "container": {
+      "name": "idx-mysql-local",
+      "running": true,
+      "port": 3306
+    },
+    "api_startup": {
+      "API_ENABLE_DATABASE": true,
+      "API_REQUIRE_DATABASE": true,
+      "successful": true
+    },
+    "streamlit_status": "Structured search available",
+    "structured_search": {
+      "query": "3 bed 2 bath under 700k in Irvine",
+      "result_count": 1,
+      "all_four_constraints_satisfied": true,
+      "observed_constraint_values": {
+        "city": "Irvine",
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "price_usd": 610000,
+        "price_below_usd": 700000
+      },
+      "api_latency_ms": 236.43,
+      "query_workflow_ms": 276.05,
+      "summary_displayed": true,
+      "source_evidence_displayed": true,
+      "conflict_warnings_displayed": true
+    },
+    "session_dashboard": {
+      "api_calls": 11,
+      "endpoints": 7,
+      "failures": 0,
+      "useful_feedback_responses": 1
+    },
+    "limitations": [
+      "One reported local query and session; not exhaustive MySQL coverage or a production benchmark",
+      "Displayed evidence and conflict warnings do not establish independent verification or conflict resolution",
+      "Semantic and BM25 retrieval still use the frozen 1000-listing corpus without enforced structured filters",
+      "Hybrid filtered semantic retrieval is not implemented"
+    ]
+  },
+  "separate_work_remaining": [
+    "Recorded presentation video",
+    "Public hosting"
+  ]
+}
