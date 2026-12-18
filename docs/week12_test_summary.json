@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-16",
+  "base_commit": "e330fe5",
+  "environment": ".venv/idx-nlp-api",
+  "python": "3.11.16",
+  "coverage_version": "7.13.1",
+  "mode": "offline, real cached models plus existing fixture-based tests",
+  "counts": {
+    "collected": 840,
+    "executed_or_skipped": 838,
+    "passed": 834,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "deselected": 2
+  },
+  "duration_seconds": 11.037,
+  "suite_counts": {
+    "weeks_1_to_9_and_setup": {
+      "passed": 629,
+      "skipped": 2,
+      "deselected": 2
+    },
+    "api": {
+      "passed": 170
+    },
+    "ui": {
+      "passed": 35,
+      "skipped": 2
+    }
+  },
+  "skips": [
+    {
+      "test": "tests.test_setup.test_mysql_connection",
+      "reason": "Live MySQL check requires RUN_MYSQL_INTEGRATION=1"
+    },
+    {
+      "test": "tests.test_week4_integration.test_query_parser_to_read_only_mysql_select",
+      "reason": "MySQL integration unavailable: set MYSQL_USER/DB_USER and MYSQL_PASSWORD/DB_PASSWORD"
+    },
+    {
+      "test": "tests.ui.test_live.test_real_api_product_journey",
+      "reason": "Start the local API and set IDX_UI_LIVE_TESTS=1 for real HTTP integration"
+    },
+    {
+      "test": "tests.ui.test_live.test_real_client_cache_and_unknown_keywords",
+      "reason": "Start the local API and set IDX_UI_LIVE_TESTS=1 for real HTTP integration"
+    }
+  ],
+  "deselections": [
+    {
+      "test": "tests/test_week8_summarization.py::GenerationTests::test_generation_is_reproducible_and_preserves_annotations",
+      "reason": "Regenerates frozen summary predictions; excluded to preserve existing evaluation artifacts."
+    },
+    {
+      "test": "tests/test_week8_hybrid_optimization.py::test_dev_only_generation_never_reads_references_or_test_text",
+      "reason": "Runs development summary generation; excluded under the no-regeneration scope."
+    }
+  ],
+  "components": {
+    "Overall: runtime and tooling": {
+      "num_statements": 5958,
+      "covered_lines": 4016,
+      "num_branches": 2010,
+      "covered_branches": 1314,
+      "excluded_lines": 0,
+      "modules": 85,
+      "statement_percent": 67.40516951997314,
+      "branch_percent": 65.3731343283582,
+      "combined_percent": 66.89257028112449
+    },
+    "Production runtime subtotal": {
+      "num_statements": 3229,
+      "covered_lines": 2984,
+      "num_branches": 1112,
+      "covered_branches": 964,
+      "excluded_lines": 0,
+      "modules": 40,
+      "statement_percent": 92.41251161350263,
+      "branch_percent": 86.69064748201438,
+      "combined_percent": 90.94678645473394
+    },
+    "Production NLP and batch modules": {
+      "num_statements": 1773,
+      "covered_lines": 1599,
+      "num_branches": 796,
+      "covered_branches": 701,
+      "excluded_lines": 0,
+      "modules": 20,
+      "statement_percent": 90.18612521150592,
+      "branch_percent": 88.06532663316582,
+      "combined_percent": 89.52899961074348
+    },
+    "API": {
+      "num_statements": 960,
+      "covered_lines": 924,
+      "num_branches": 160,
+      "covered_branches": 136,
+      "excluded_lines": 0,
+      "modules": 12,
+      "statement_percent": 96.25,
+      "branch_percent": 85.0,
+      "combined_percent": 94.64285714285714
+    },
+    "UI plus entry point": {
+      "num_statements": 431,
+      "covered_lines": 410,
+      "num_branches": 138,
+      "covered_branches": 113,
+      "excluded_lines": 0,
+      "modules": 5,
+      "statement_percent": 95.1276102088167,
+      "branch_percent": 81.8840579710145,
+      "combined_percent": 91.91564147627416
+    },
+    "All scripts, including offline tools": {
+      "num_statements": 4327,
+      "covered_lines": 2563,
+      "num_branches": 1620,
+      "covered_branches": 1031,
+      "excluded_lines": 0,
+      "modules": 62,
+      "statement_percent": 59.23272475155997,
+      "branch_percent": 63.641975308641975,
+      "combined_percent": 60.4338321842946
+    },
+    "All deployment modules": {
+      "num_statements": 240,
+      "covered_lines": 119,
+      "num_branches": 92,
+      "covered_branches": 34,
+      "excluded_lines": 0,
+      "modules": 6,
+      "statement_percent": 49.583333333333336,
+      "branch_percent": 36.95652173913044,
+      "combined_percent": 46.08433734939759
+    },
+    "Other preparation/evaluation/deployment tools": {
+      "num_statements": 2729,
+      "covered_lines": 1032,
+      "num_branches": 898,
+      "covered_branches": 350,
+      "excluded_lines": 0,
+      "modules": 45,
+      "statement_percent": 37.81604983510444,
+      "branch_percent": 38.97550111358574,
+      "combined_percent": 38.10311552247036
+    }
+  },
+  "production_runtime_files": [
+    "api/__init__.py",
+    "api/cache.py",
+    "api/config.py",
+    "api/documentation.py",
+    "api/errors.py",
+    "api/main.py",
+    "api/middleware.py",
+    "api/operations.py",
+    "api/rate_limit.py",
+    "api/routes.py",
+    "api/schemas.py",
+    "api/services.py",
+    "deploy/entrypoint.py",
+    "deploy/healthcheck.py",
+    "deploy/runtime_assets.py",
+    "scripts/answerability_checker.py",
+    "scripts/compare_week5_search.py",
+    "scripts/compliance_checker.py",
+    "scripts/compliance_context.py",
+    "scripts/compliance_context_patterns.py",
+    "scripts/compliance_patterns.py",
+    "scripts/database_config.py",
+    "scripts/entity_extractor.py",
+    "scripts/listing_summarizer.py",
+    "scripts/process_week6_listings.py",
+    "scripts/query_intent_classifier.py",
+    "scripts/query_parser.py",
+    "scripts/sample_week6_signals.py",
+    "scripts/schema_validator.py",
+    "scripts/semantic_searcher.py",
+    "scripts/signal_extractor.py",
+    "scripts/sql_generator.py",
+    "scripts/text_cleaning.py",
+    "scripts/week7_search_pipeline.py",
+    "scripts/week8_search_pipeline.py",
+    "streamlit_app.py",
+    "ui/__init__.py",
+    "ui/app.py",
+    "ui/client.py",
+    "ui/workflows.py"
+  ],
+  "coverage_denominator": "All 85 Python modules in scripts, api, ui, deploy and streamlit_app.py; no source-line exclusions. The runtime subtotal is a role-based breakdown, not an exclusion from overall coverage.",
+  "target": {
+    "percent": 70,
+    "project_wide_statement_met": false,
+    "project_wide_combined_met": false,
+    "production_runtime_statement_met": true,
+    "production_runtime_combined_met": true
+  },
+  "warning": "Existing OpenTelemetry deprecation warning",
+  "limitations": [
+    "Live MySQL tests were not enabled or supplied credentials in this process; prior user-reported MySQL verification remains separate.",
+    "The opt-in live UI suite targets a database-disabled API; not run against the user-verified database-enabled service.",
+    "No Docker rebuild or cloud deployment, model training, full evaluation or frozen prediction generation performed.",
+    "No new tests or production code changes."
+  ]
+}
